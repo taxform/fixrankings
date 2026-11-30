@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FixRankings App — Dashboard</title>
+<meta name="description" content="FixRankings app: daily SEO, AEO and GEO audits of your website, with the fixes written and applied for you.">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#/dashboard">FixRankings <span class="brand-tag">App</span></a>
+    <nav class="main-nav" id="mainNav" hidden>
+      <a href="#/dashboard" data-nav="dashboard">Sites</a>
+      <a href="#/keywords" data-nav="keywords">Keywords</a>
+      <a href="#/connections" data-nav="connections">Connections</a>
+      <a href="#/subscription" data-nav="subscription">Subscription</a>
+    </nav>
+    <div class="topbar-right">
+      <span class="user-email" id="userEmail" hidden></span>
+      <button type="button" class="btn btn-ghost" id="signOutBtn" hidden>Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="notice" id="notice" role="status" hidden></div>
+  <div class="error" id="errorBox" role="alert" hidden></div>
+
+  <!-- Loading / boot state -->
+  <section id="view-loading" class="view">
+    <div class="card">
+      <h1>Loading FixRankings…</h1>
+      <p>Connecting to your account. This takes a few seconds.</p>
+    </div>
+  </section>
+
+  <!-- Sign in / sign up -->
+  <section id="view-auth" class="view" hidden>
+    <div class="auth-grid">
+      <div>
+        <h1>They report. We fix.</h1>
+        <p>Sign in to see your sites, daily audits, keyword positions and the fixes waiting for your approval.</p>
+        <ul class="check-list">
+          <li>Daily SEO + AEO + GEO checks</li>
+          <li>Fixes written for you, in plain English</li>
+          <li>Keyword positions checked daily</li>
+        </ul>
+        <p class="muted">14-day free trial. Then $24.99/month or $249.99/year. Cancel anytime.</p>
+        <p class="muted" id="refNote" hidden>You arrived with a referral code. It will be attached to your account when you sign up.</p>
+      </div>
+      <div class="card">
+        <h2 id="authTitle">Sign in</h2>
+        <form id="authForm" novalidate>
+          <label class="field">
+            <span>Email</span>
+            <input type="email" id="authEmail" name="email" autocomplete="email" required>
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input type="password" id="authPassword" name="password" autocomplete="current-password" minlength="6" required>
+          </label>
+          <p class="field-hint" id="authPasswordHint" hidden>Choose a password of at least 6 characters.</p>
+          <button type="submit" class="btn btn-primary btn-block" id="authSubmit">Sign in</button>
+        </form>
+        <p class="auth-toggle">
+          <span id="authToggleText">New to FixRankings?</span>
+          <button type="button" class="link-btn" id="authToggleBtn">Create an account</button>
+        </p>
+        <p class="muted small" id="authMessage"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Locked: signed in, no active trial/subscription -->
+  <section id="view-locked" class="view" hidden>
+    <div class="card">
+      <h1>Your FixRankings access is paused</h1>
+      <p id="lockedReason">Your free trial has ended and there is no active subscription on this account. Audits, fixes and keyword tracking stay locked until a plan is active.</p>
+      <p>Start or restart a plan — your 14-day free trial applies to a new subscription, and nothing is charged until the trial ends.</p>
+      <div class="plan-grid">
+        <div class="plan-card">
+          <h2>Monthly</h2>
+          <p class="price">$24.99 <span class="muted">/ month</span></p>
+          <p class="muted">Renews monthly until you cancel.</p>
+          <a class="btn btn-primary" href="https://buy.stripe.com/6oU5kC2ENbbl0X1fYh5Vu01">Pay by card — Monthly</a>
+        </div>
+        <div class="plan-card">
+          <h2>Annual</h2>
+          <p class="price">$249.99 <span class="muted">/ year</span></p>
+          <p class="muted">Renews annually until you cancel.</p>
+          <a class="btn btn-primary" href="https://buy.stripe.com/14AaEW1AJenx8pt4fz5Vu02">Pay by card — Annual</a>
+        </div>
+      </div>
+      <p class="muted small">Or pay with PayPal — <a href="https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=P-9DL20212WP1405024NMC7YTY">Monthly via PayPal</a> · <a href="https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=P-07R380916X7918513NMC7ZAY">Annual via PayPal</a>. The card links above are live now.</p>
+      <button type="button" class="btn btn-secondary" id="refreshAccessBtn">I've just paid — check my subscription</button>
+      <p class="muted small">Signed in as <span id="lockedEmail"></span>. <button type="button" class="link-btn" id="lockedSignOutBtn">Sign out</button></p>
+    </div>
+  </section>
+
+  <!-- Dashboard: sites list -->
+  <section id="view-dashboard" class="view" hidden>
+    <div class="view-head">
+      <div>
+        <h1>Your sites</h1>
+        <p class="muted" id="dashboardSub">Sites you have connected for daily audits.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Add a site</h2>
+      <form id="addSiteForm" class="inline-form">
+        <label class="field field-grow">
+          <span>Website address</span>
+          <input type="url" id="newSiteUrl" placeholder="https://example.com" required>
+        </label>
+        <button type="submit" class="btn btn-primary">Add site</button>
+      </form>
+      <p class="muted small">Paste your website address — that's all. We find your pages and work out what matters.</p>
+    </div>
+    <div id="sitesList" class="sites-list">
+      <p class="muted">Loading your sites…</p>
+    </div>
+  </section>
+
+  <!-- Site detail -->
+  <section id="view-site" class="view" hidden>
+    <p><a href="#/dashboard" class="back-link">&larr; All sites</a></p>
+    <div class="view-head">
+      <div>
+        <h1 id="siteTitle">Site</h1>
+        <p class="muted" id="siteMeta"></p>
+      </div>
+      <div class="view-head-actions">
+        <button type="button" class="btn btn-primary" id="runAuditBtn">Run audit now</button>
+        <button type="button" class="btn btn-secondary" id="checkKeywordsBtn">Check keywords</button>
+      </div>
+    </div>
+
+    <div class="score-grid" id="scoreGrid">
+      <div class="card score-card"><h2>Overall</h2><p class="score" id="scoreOverall">—</p><p class="muted small" id="scoreOverallNote">No audit yet</p></div>
+      <div class="card score-card"><h2>SEO</h2><p class="score" id="scoreSeo">—</p><p class="muted small">Found on Google</p></div>
+      <div class="card score-card"><h2>AEO</h2><p class="score" id="scoreAeo">—</p><p class="muted small">Chosen as the answer</p></div>
+      <div class="card score-card"><h2>GEO</h2><p class="score" id="scoreGeo">—</p><p class="muted small">Cited by AI</p></div>
+    </div>
+    <p class="muted" id="auditMeta">No audit has run for this site yet.</p>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Issues to fix</h2>
+        <div class="card-head-actions">
+          <label class="field-inline">Show
+            <select id="issueStatusFilter">
+              <option value="open">Open</option>
+              <option value="all">All</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn-secondary" id="applyAllBtn">Fix all open issues</button>
+        </div>
+      </div>
+      <p class="muted small">Each fix is already written. In Review mode, applying a fix opens a pull request for you to approve. In Auto mode it is committed directly.</p>
+      <div id="issuesList"><p class="muted">Loading issues…</p></div>
+    </div>
+
+    <div class="card">
+      <h2>Audit history</h2>
+      <div id="auditHistory"><p class="muted">Loading audit history…</p></div>
+    </div>
+  </section>
+
+  <!-- Keywords -->
+  <section id="view-keywords" class="view" hidden>
+    <div class="view-head">
+      <div>
+        <h1>Keywords</h1>
+        <p class="muted">Your tracked keywords and their latest positions. A blank position means the keyword is not ranked yet — not a zero.</p>
+      </div>
+    </div>
+    <div class="card">
+      <label class="field">
+        <span>Site</span>
+        <select id="keywordSiteSelect"><option value="">Loading sites…</option></select>
+      </label>
+      <button type="button" class="btn btn-secondary" id="keywordCheckBtn">Check positions now</button>
+      <div id="keywordsList"><p class="muted">Select a site to see its keywords.</p></div>
+    </div>
+  </section>
+
+  <!-- Connections -->
+  <section id="view-connections" class="view" hidden>
+    <div class="view-head">
+      <div>
+        <h1>GitHub connections</h1>
+        <p class="muted">Connect the GitHub repository your site is built from so fixes can be applied as pull requests or direct commits. Your token is sent once, stored encrypted on the server, and never shown back to you or saved in this browser.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Connected repositories</h2>
+      <div id="connectionsList"><p class="muted">Loading connections…</p></div>
+    </div>
+    <div class="card">
+      <h2>Add a connection</h2>
+      <form id="connectionForm">
+        <label class="field">
+          <span>Repository owner</span>
+          <input type="text" id="connOwner" placeholder="e.g. your-github-username" autocomplete="off" required>
+        </label>
+        <label class="field">
+          <span>Repository name</span>
+          <input type="text" id="connRepo" placeholder="e.g. my-website" autocomplete="off" required>
+        </label>
+        <label class="field">
+          <span>Base path in the repo <span class="muted">(leave blank for the repo root)</span></span>
+          <input type="text" id="connBasePath" placeholder="e.g. docs or leave blank" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Fix mode</span>
+          <select id="connMode">
+            <option value="review">Review — open a pull request for each fix</option>
+            <option value="auto">Auto — commit fixes directly</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>GitHub personal access token</span>
+          <input type="password" id="connToken" placeholder="Paste your token here" autocomplete="off" required>
+        </label>
+        <p class="muted small">Use a fine-grained token scoped to Contents (read/write) and Pull requests (read/write) for this repository only. It is sent once with this form and never stored in this browser — after saving, clear it from wherever you pasted it.</p>
+        <button type="submit" class="btn btn-primary">Save connection</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Subscription -->
+  <section id="view-subscription" class="view" hidden>
+    <div class="view-head">
+      <div>
+        <h1>Subscription</h1>
+        <p class="muted">Your FixRankings plan, trial and billing status.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div id="subscriptionDetail"><p class="muted">Loading subscription…</p></div>
+      <div class="plan-grid">
+        <div class="plan-card">
+          <h2>Monthly</h2>
+          <p class="price">$24.99 <span class="muted">/ month</span></p>
+          <a class="btn btn-primary" href="https://buy.stripe.com/6oU5kC2ENbbl0X1fYh5Vu01">Pay by card — Monthly</a>
+        </div>
+        <div class="plan-card">
+          <h2>Annual</h2>
+          <p class="price">$249.99 <span class="muted">/ year</span></p>
+          <a class="btn btn-primary" href="https://buy.stripe.com/14AaEW1AJenx8pt4fz5Vu02">Pay by card — Annual</a>
+        </div>
+      </div>
+      <p class="muted small">Or pay with PayPal — <a href="https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=P-9DL20212WP1405024NMC7YTY">Monthly via PayPal</a> · <a href="https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=P-07R380916X7918513NMC7ZAY">Annual via PayPal</a>. To cancel, use the billing portal link in your payment receipt or contact support@payrolltaxreform.com and mention FixRankings.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p><a href="https://fixrankings.com/">FixRankings home</a> · $24.99/month or $249.99/year · 14-day free trial · Questions? Email support@payrolltaxreform.com and mention FixRankings.</p>
+</footer>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
