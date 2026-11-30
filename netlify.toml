@@ -1,0 +1,158 @@
+# FixRankings — Netlify configuration (rebuild root)
+#
+# Publish dir MUST stay "." (repo root): the launch page index.html lives at
+# the repo root and keeps serving at /. The app lives at /app/* (frontend
+# worker) and the payment API at /app/api/* (this file's redirects).
+#
+# NOTE TO THE PARENT / FRONTEND WORKER: if you also need netlify.toml
+# entries (e.g. /app rewrites, headers, scheduled functions), merge them
+# into THIS file — do not create a second netlify.toml.
+
+[build]
+  publish = "."
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[functions]
+  directory = "netlify/functions"
+
+# --- Payment API (authenticated; JWT verified server-side) ------------------
+[[redirects]]
+  from = "/app/api/subscription"
+  to = "/.netlify/functions/fixrankings-subscription"
+  status = 200
+
+[[redirects]]
+  from = "/app/api/config"
+  to = "/.netlify/functions/fixrankings-config"
+  status = 200
+
+[[redirects]]
+  from = "/app/api/stripe/verify"
+  to = "/.netlify/functions/fixrankings-verify-stripe"
+  status = 200
+
+[[redirects]]
+  from = "/app/api/paypal/verify"
+  to = "/.netlify/functions/fixrankings-verify-paypal"
+  status = 200
+
+# --- Audit engine API (Worker 4; authenticated; JWT verified server-side) --
+[[redirects]]
+  from = "/app/api/me"
+  to = "/.netlify/functions/fixrankings-me"
+  status = 200
+
+[[redirects]]
+  from = "/app/api/dashboard"
+  to = "/.netlify/functions/fixrankings-dashboard"
+  status = 200
+
+[[redirects]]
+  from = "/app/api/sites"
+  to = "/.netlify/functions/fixrankings-sites"
+  status = 200
+
+[[redirects]]
+  from = "/app/api/run-audit"
+  to = "/.netlify/functions/fixrankings-run-audit"
+  status = 200
+
+[[redirects]]
+  from = "/app/api/audits"
+  to = "/.netlify/functions/fixrankings-audits"
+  status = 200
+
+[[redirects]]
+  from = "/app/api/issues"
+  to = "/.netlify/functions/fixrankings-issues"
+  status = 200
+
+[[redirects]]
+  from = "/app/api/apply-fix"
+  to = "/.netlify/functions/fixrankings-apply-fix"
+  status = 200
+
+[[redirects]]
+  from = "/app/api/apply-all-fixes"
+  to = "/.netlify/functions/fixrankings-apply-all-fixes"
+  status = 200
+
+[[redirects]]
+  from = "/app/api/verify-fix"
+  to = "/.netlify/functions/fixrankings-verify-fix"
+  status = 200
+
+[[redirects]]
+  from = "/app/api/keywords"
+  to = "/.netlify/functions/fixrankings-keywords"
+  status = 200
+
+[[redirects]]
+  from = "/app/api/check-keywords"
+  to = "/.netlify/functions/fixrankings-check-keywords"
+  status = 200
+
+[[redirects]]
+  from = "/app/api/scan-links"
+  to = "/.netlify/functions/fixrankings-scan-links"
+  status = 200
+
+[[redirects]]
+  from = "/app/api/competitors"
+  to = "/.netlify/functions/fixrankings-competitors"
+  status = 200
+
+[[redirects]]
+  from = "/app/api/analyze-competitors"
+  to = "/.netlify/functions/fixrankings-analyze-competitors"
+  status = 200
+
+[[redirects]]
+  from = "/app/api/connections"
+  to = "/.netlify/functions/fixrankings-connections"
+  status = 200
+
+[[redirects]]
+  from = "/app/api/local-profile"
+  to = "/.netlify/functions/fixrankings-local-profile"
+  status = 200
+
+[[redirects]]
+  from = "/app/api/indexing"
+  to = "/.netlify/functions/fixrankings-indexing"
+  status = 200
+
+[[redirects]]
+  from = "/app/api/reports/weekly"
+  to = "/.netlify/functions/fixrankings-weekly-report"
+  status = 200
+
+[[redirects]]
+  from = "/app/api/refresh-all"
+  to = "/.netlify/functions/fixrankings-refresh-all"
+  status = 200
+
+# Frontend calls /app/api/verify-stripe and /app/api/verify-paypal (see
+# app/FRONTEND.md); the older /app/api/stripe/verify and
+# /app/api/paypal/verify aliases above are kept for compatibility.
+[[redirects]]
+  from = "/app/api/verify-stripe"
+  to = "/.netlify/functions/fixrankings-verify-stripe"
+  status = 200
+
+[[redirects]]
+  from = "/app/api/verify-paypal"
+  to = "/.netlify/functions/fixrankings-verify-paypal"
+  status = 200
+
+# Webhooks are NOT under /app/api/*: they take no auth header and verify
+# signatures instead. They stay on their direct function URLs:
+#   /.netlify/functions/fixrankings-stripe-webhook
+#   /.netlify/functions/fixrankings-paypal-webhook
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
