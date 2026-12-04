@@ -325,8 +325,8 @@
           to your site</strong>, in plain English. No code, no jargon, nothing for you to type in by hand.
         </p>
         <div class="hero-ctas">
-          <a class="btn" href="#waitlist">Join the waitlist</a>
-          <a class="btn btn-outline" href="#demo">See a real audit ↓</a>
+          <a class="btn" href="#demo" onclick="gtag('event','audit_demo_click')">Explore a free example audit</a>
+          <a class="btn btn-outline" href="#waitlist" onclick="gtag('event','waitlist_interest')">Get early access</a>
         </div>
         <p class="hero-note"><strong>Signups are paused</strong> — join the waitlist to be first in when FixRankings opens. Subscriptions are <strong>$24.99/month</strong> or <strong>$249.99/year</strong>.</p>
       </header>
@@ -361,6 +361,14 @@
         <p style="font-size:13.5px; color: var(--dim); margin-top:14px;">In the app, every fix above comes with a <strong style="color: var(--text);">“Fix it for me”</strong> button — one tap queues it to publish on the site. Your site could be audited just like this, every morning.</p>
       </section>
 
+      <section class="block" aria-label="Next steps after the audit">
+        <div class="card">
+          <h2>Want to find and fix issues on your own website?</h2>
+          <p>The example audit above shows what FixRankings checks. The planned subscription combines recurring checks and prioritized fixes. Signups are currently paused; join the waitlist for access updates.</p>
+          <a class="btn" href="#waitlist" onclick="gtag('event','audit_to_waitlist_click')">Get early access</a>
+          <a class="btn btn-outline" href="#pricing">Compare plans</a>
+        </div>
+      </section>
       <!-- HOW IT WORKS -->
       <section class="block" id="how" aria-label="How it works">
         <div class="section-head">
