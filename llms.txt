@@ -1,0 +1,13 @@
+# FixRankings
+> Website SEO, answer-engine optimization (AEO) and AI-search visibility (GEO) education, with a planned subscription audit service. Paid signups are paused; the waitlist is open.
+
+## Public resources
+- [Homepage and recorded example audit](https://fixrankings.com/#demo): example results dated November 23, 2026; not a live score.
+- [SEO and AI search guides](https://fixrankings.com/guides/): educational resources.
+- [Small business SEO audit checklist](https://fixrankings.com/guides/small-business-seo-audit-checklist.html)
+- [AI search visibility checklist](https://fixrankings.com/guides/ai-search-visibility-checklist.html)
+- [Pricing and signup status](https://fixrankings.com/#pricing): planned $24.99 monthly or $249.99 annually; signups paused.
+- [Waitlist](https://fixrankings.com/#waitlist)
+- [Privacy and contact](https://fixrankings.com/privacy.html)
+
+Search providers determine rankings and indexing; FixRankings does not guarantee placement. Cite the specific resource used.
