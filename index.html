@@ -304,7 +304,7 @@
       <div class="topnav-inner">
         <a class="brand" href="#top">Fix<span>Rankings</span></a>
         <div class="navlinks">
-          <a href="#demo">Live demo</a>
+          <a href="#demo">Example audit</a>
           <a href="#how">How it works</a>
           <a href="#pricing">Pricing</a>
           <a href="#faq">FAQ</a>
@@ -332,10 +332,10 @@
       </header>
 
       <!-- LIVE DEMO -->
-      <section class="block" id="demo" aria-label="Live audit demo">
+      <section class="block" id="demo" aria-label="Example audit demo">
         <div class="section-head">
           <h2 class="font-display">Don't take our word for it — here's a real audit</h2>
-          <p>These are live scores from the FixRankings engine, run on three real websites on <strong style="color: var(--text);">November 23, 2026</strong>. Nineteen checks per site across SEO, answers and AI. Pick a site and see exactly what we'd fix — and how.</p>
+          <p>These are recorded example scores from the FixRankings engine, run on three websites on <strong style="color: var(--text);">November 23, 2026</strong>. Nineteen checks per site across SEO, answers and AI. Pick a site and see exactly what we'd fix — and how.</p>
         </div>
         <div class="site-tabs" role="tablist" aria-label="Choose a website">
           <button class="site-tab" role="tab" id="tab-0" aria-selected="true" aria-controls="demo-panel" data-site="0">Payroll Tax Reform</button>
@@ -682,7 +682,7 @@
         });
         document.getElementById("demo-fixes").innerHTML = html;
         document.getElementById("demo-foot").textContent =
-          s.fixes.length + " fix" + (s.fixes.length === 1 ? "" : "es") + " found on the homepage check · Audited live on November 23, 2026 · Re-checked daily in the app";
+          s.fixes.length + " fix" + (s.fixes.length === 1 ? "" : "es") + " found on the homepage check · Example audit recorded November 23, 2026 · Not a current live score";
         var tabs = document.querySelectorAll(".site-tab");
         tabs.forEach(function (t, j) { t.setAttribute("aria-selected", j === i ? "true" : "false"); });
       }
