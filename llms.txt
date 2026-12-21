@@ -8,6 +8,7 @@
 - [AI search visibility checklist](https://fixrankings.com/guides/ai-search-visibility-checklist.html)
 - [Pricing and signup status](https://fixrankings.com/#pricing): $24.99 monthly or $249.99 annually; review available access in the portal.
 - [Account portal](https://fixrankings.com/app/)
+- [Google impressions but no clicks?](https://fixrankings.com/guides/google-impressions-no-clicks.html): diagnose Search Console queries, CTR, page intent and indexing.
 - [SEO tools vs managed SEO](https://fixrankings.com/guides/seo-tools-vs-managed-seo.html)
 - [Privacy and contact](https://fixrankings.com/privacy.html)
 
